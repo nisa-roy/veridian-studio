@@ -1,0 +1,809 @@
+
+:root {
+  --wine: #260B12;
+  --burgundy: #481923;
+  --red: #762B37;
+  --gold: #B99A67;
+  --champagne: #E7D9C6;
+  --cream: #F2E8DC;
+  --black: #171313;
+  --serif: "Cormorant Garamond", serif;
+  --sans: "DM Sans", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--wine);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+button, a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 5%;
+  color: var(--gold);
+  background: var(--black);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 5%;
+  border-bottom: 1px solid rgba(185,154,103,.25);
+  background: var(--wine);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand, .footer-brand {
+  font-family: var(--serif);
+  font-size: 36px;
+  letter-spacing: 5px;
+}
+
+.brand span {
+  color: var(--gold);
+}
+
+.header nav {
+  display: flex;
+  gap: 35px;
+}
+
+.header nav a,
+.studio-link {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  transition: color .3s;
+}
+
+.header a:hover {
+  color: var(--gold);
+}
+
+.studio-link {
+  color: var(--gold);
+}
+
+.entrance {
+  min-height: 760px;
+  padding: 100px 8% 35px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 40px;
+  background:
+    radial-gradient(ellipse at 75% 45%, #642833 0%, transparent 45%),
+    var(--wine);
+}
+
+.entrance-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.entrance h1,
+.section-heading h2,
+.story-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(75px, 9vw, 135px);
+  font-weight: 400;
+  line-height: .83;
+}
+
+h1 em, h2 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.entrance-description {
+  max-width: 350px;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.5;
+  color: #D3C2B2;
+  margin-top: 45px;
+}
+
+.enter-button,
+.wardrobe-toggle {
+  margin-top: 38px;
+  padding: 17px 23px;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  font-size: 9px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.enter-button span,
+.wardrobe-toggle span {
+  margin-left: 30px;
+  color: var(--gold);
+}
+
+.enter-button:hover,
+.wardrobe-toggle:hover {
+  background: var(--gold);
+  color: var(--wine);
+}
+
+.entrance-art {
+  height: 470px;
+  border: 1px solid rgba(185,154,103,.45);
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.06), transparent 55%),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(185,154,103,.035) 21px 22px);
+}
+
+.entrance-art::before,
+.entrance-art::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(185,154,103,.35);
+  inset: 20px;
+}
+
+.entrance-art::after {
+  inset: 35px;
+}
+
+.entrance-art > p {
+  font-family: var(--serif);
+  font-size: 42px;
+  text-align: center;
+  letter-spacing: 4px;
+  z-index: 1;
+}
+
+.ornament {
+  color: var(--gold);
+  position: absolute;
+  font-size: 55px;
+}
+
+.ornament-one {
+  top: 55px;
+  left: 60px;
+}
+
+.ornament-two {
+  right: 60px;
+  bottom: 55px;
+}
+
+.vertical-text {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.entrance-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  padding-top: 25px;
+  border-top: 1px solid rgba(185,154,103,.25);
+}
+
+/* SECTION HEADINGS */
+
+.wardrobe-section,
+.lookbook-section {
+  padding: 120px 8%;
+  background: var(--black);
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 65px;
+}
+
+.section-heading h2 {
+  font-size: clamp(70px, 9vw, 115px);
+}
+
+.section-heading > p:last-child {
+  margin-top: 25px;
+  color: #C9B8A8;
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+/* WARDROBE */
+
+.wardrobe-stage {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wardrobe {
+  width: min(100%, 650px);
+  height: 660px;
+  margin: auto;
+  position: relative;
+  perspective: 1600px;
+  background: #130A0B;
+  border: 9px solid #160B0C;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 30px 70px rgba(0,0,0,.55);
+}
+
+.wardrobe-interior {
+  position: absolute;
+  inset: 15px;
+  padding: 30px 25px;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.3), transparent 50%, rgba(0,0,0,.3)),
+    #392026;
+  overflow: hidden;
+}
+
+.wardrobe-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: 2px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(185,154,103,.4);
+}
+
+.hanging-rail {
+  height: 255px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  border-bottom: 5px solid #A17A4E;
+  position: relative;
+  padding-top: 18px;
+}
+
+.hanging-rail::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 5%;
+  right: 5%;
+  height: 5px;
+  background: linear-gradient(#E1C18A,#795532);
+}
+
+.hanger {
+  position: relative;
+  height: 220px;
+  width: 25%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.hanger-shape {
+  width: 40px;
+  height: 22px;
+  border-top: 2px solid var(--gold);
+  position: relative;
+}
+
+.hanger-shape::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 13px;
+  border: 1px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  top: -14px;
+  left: 14px;
+}
+
+.garment {
+  width: 75px;
+  height: 175px;
+  position: relative;
+  clip-path: polygon(30% 0, 70% 0, 85% 20%, 100% 100%, 0 100%, 15% 20%);
+  box-shadow: inset 0 0 20px rgba(0,0,0,.5);
+}
+
+.dress {
+  background: linear-gradient(90deg,#3E0F1A,#872E40,#3A101A);
+}
+
+.coat {
+  background: linear-gradient(90deg,#171416,#5D252B,#21171A);
+  clip-path: polygon(35% 0,65% 0,90% 15%,100% 100%,0 100%,10% 15%);
+}
+
+.blouse {
+  background: linear-gradient(90deg,#B7A08D,#E8D5BD,#A58A74);
+  clip-path: polygon(25% 0,75% 0,95% 18%,85% 100%,15% 100%,5% 18%);
+}
+
+.hanger > span {
+  font-size: 8px;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+.wardrobe-drawers {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
+  padding: 20px 0;
+}
+
+.drawer {
+  background: linear-gradient(145deg,#542B2D,#291518);
+  border: 1px solid #98734B;
+  color: var(--champagne);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: .3s;
+}
+
+.drawer:hover {
+  background: #805044;
+  transform: translateY(-4px);
+}
+
+.drawer > span {
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.drawer small {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.drawer b {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.bag-hotspot {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--champagne);
+}
+
+.bag-shape {
+  width: 60px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 8px 8px 14px 14px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 23px;
+  position: relative;
+}
+
+.bag-shape::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 17px;
+  border: 2px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  top: -17px;
+}
+
+.bag-hotspot small {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* OPENING DOORS */
+
+.wardrobe-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 5;
+  border: 5px solid #A47C4B;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.45),transparent 25%,rgba(255,255,255,.05) 50%,rgba(0,0,0,.4)),
+    repeating-linear-gradient(90deg,#291217 0 12px,#35191E 13px 18px,#211014 19px 24px);
+  transition: transform 1.3s cubic-bezier(.7,0,.2,1);
+  transform-style: preserve-3d;
+}
+
+.wardrobe-door::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 0 7px rgba(185,154,103,.12);
+}
+
+.wardrobe-door::after {
+  content: "✧";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 75px;
+  color: var(--gold);
+  opacity: .8;
+}
+
+.door-left {
+  left: 0;
+  transform-origin: left;
+}
+
+.door-right {
+  right: 0;
+  transform-origin: right;
+}
+
+.wardrobe.open .door-left {
+  transform: rotateY(-112deg);
+}
+
+.wardrobe.open .door-right {
+  transform: rotateY(112deg);
+}
+
+.wardrobe-toggle {
+  margin-top: 45px;
+}
+
+.wardrobe-instruction {
+  margin-top: 18px;
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* DISCOVERY PANEL */
+
+.discovery-panel {
+  display: none;
+  position: relative;
+  max-width: 650px;
+  margin: 60px auto 0;
+  padding: 45px;
+  background: var(--burgundy);
+  border: 1px solid var(--gold);
+  text-align: left;
+}
+
+.discovery-panel.visible {
+  display: block;
+  animation: reveal .5s ease both;
+}
+
+.discovery-panel h3 {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 400;
+}
+
+.discovery-panel > p:not(.eyebrow) {
+  margin-top: 15px;
+  line-height: 1.8;
+  color: var(--champagne);
+  font-size: 12px;
+}
+
+.close-panel {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.panel-visual {
+  min-height: 90px;
+  margin-top: 25px;
+  border: 1px solid rgba(185,154,103,.4);
+  background: linear-gradient(135deg,#291117,#7C3540,#291117);
+}
+
+/* LOOKBOOK */
+
+.lookbook-section {
+  background: var(--wine);
+}
+
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px 25px;
+}
+
+.look-two {
+  margin-top: 100px;
+}
+
+.look-three {
+  grid-column: 1 / -1;
+  width: 75%;
+  justify-self: center;
+}
+
+.look-placeholder {
+  height: 490px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(185,154,103,.35);
+  background:
+    radial-gradient(ellipse at 50% 50%,#793B44,transparent 60%),
+    linear-gradient(145deg,#211215,#58202A);
+}
+
+.look-two .look-placeholder {
+  background:
+    radial-gradient(ellipse at 70% 40%,#B28C68,transparent 40%),
+    linear-gradient(145deg,#302024,#120C0E);
+}
+
+.look-three .look-placeholder {
+  background:
+    radial-gradient(ellipse at 50% 50%,#B18A68,transparent 45%),
+    linear-gradient(145deg,#422029,#171012);
+}
+
+.look-placeholder span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.look-placeholder p {
+  font-family: var(--serif);
+  font-size: 75px;
+  line-height: .8;
+  text-align: center;
+}
+
+.look-caption {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* STORY */
+
+.story-section {
+  padding: 150px 10%;
+  background: var(--black);
+  text-align: center;
+}
+
+.story-section h2 {
+  font-size: clamp(65px,8vw,105px);
+}
+
+.story-section > p:not(.eyebrow) {
+  max-width: 550px;
+  margin: 45px auto;
+  color: #C9B8A8;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.7;
+}
+
+.story-signature {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.footer {
+  padding: 60px 5% 25px;
+  background: var(--wine);
+}
+
+.footer-brand {
+  font-size: 55px;
+}
+
+.footer > p {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-style: italic;
+  color: var(--gold);
+  margin: 10px 0 60px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(185,154,103,.3);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #C9B8A8;
+}
+
+.footer-bottom a:hover {
+  color: var(--gold);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .topline span:nth-child(2),
+  .header nav {
+    display: none;
+  }
+
+  .header {
+    padding: 20px 5%;
+  }
+
+  .studio-link {
+    font-size: 7px;
+  }
+
+  .entrance {
+    grid-template-columns: 1fr;
+    padding: 90px 7% 30px;
+  }
+
+  .entrance h1 {
+    font-size: clamp(75px,15vw,115px);
+  }
+
+  .entrance-art {
+    height: 300px;
+  }
+
+  .entrance-art > p {
+    font-size: 30px;
+  }
+
+  .entrance-footer {
+    font-size: 7px;
+  }
+
+  .wardrobe-section,
+  .lookbook-section {
+    padding: 90px 6%;
+  }
+
+  .wardrobe {
+    height: 550px;
+  }
+
+  .wardrobe-interior {
+    padding: 20px 10px;
+  }
+
+  .hanging-rail {
+    height: 205px;
+  }
+
+  .garment {
+    width: 55px;
+    height: 140px;
+  }
+
+  .drawer {
+    min-height: 85px;
+  }
+
+  .drawer small {
+    font-size: 6px;
+  }
+
+  .lookbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .look-two {
+    margin-top: 0;
+  }
+
+  .look-three {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .look-placeholder {
+    height: 400px;
+  }
+
+  .story-section {
+    padding: 100px 7%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
