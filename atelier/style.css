@@ -251,5 +251,270 @@ img{max-width:100%}
     font-size: 52px;
   }
 }
+
+/* =========================================
+   ATELIER INTERACTIONS
+   Editorial motion / Veridian Studio
+========================================= */
+
+/* Custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  html.atelier-cursor,
+  html.atelier-cursor body,
+  html.atelier-cursor a,
+  html.atelier-cursor button {
+    cursor: none !important;
+  }
+
+  .atelier-cursor-dot,
+  .atelier-cursor-ring,
+  .atelier-coffee-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+
+  .atelier-cursor-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--espresso);
+    transition: opacity .25s ease;
+  }
+
+  .atelier-cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--terra);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transition:
+      width .35s cubic-bezier(.2,.8,.2,1),
+      height .35s cubic-bezier(.2,.8,.2,1),
+      background .35s ease,
+      border-color .35s ease,
+      opacity .25s ease;
+  }
+
+  .atelier-cursor-label {
+    font: 500 7px var(--sans);
+    letter-spacing: .12em;
+    color: var(--oat);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+
+  .atelier-coffee-ring {
+    width: 55px;
+    height: 55px;
+    border: 1px solid rgba(181,101,74,.3);
+    border-radius: 47% 53% 58% 42%;
+    transition: opacity .3s ease;
+  }
+
+  .atelier-coffee-ring::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(181,101,74,.2);
+    border-radius: 55% 45% 42% 58%;
+  }
+
+  .atelier-cursor-active .atelier-cursor-dot,
+  .atelier-cursor-active .atelier-cursor-ring,
+  .atelier-cursor-active .atelier-coffee-ring {
+    opacity: 1;
+  }
+
+  .atelier-cursor-hover .atelier-cursor-ring {
+    width: 76px;
+    height: 76px;
+    background: var(--terra);
+    border-color: var(--terra);
+  }
+
+  .atelier-cursor-hover .atelier-cursor-label {
+    opacity: 1;
+  }
+
+  .atelier-cursor-hover .atelier-cursor-dot {
+    opacity: 0;
+  }
+
+  .atelier-cursor-hover .atelier-coffee-ring {
+    opacity: .35;
+    width: 85px;
+    height: 85px;
+  }
+}
+
+/* Live greeting */
+.atelier-time-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--oat);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.atelier-time-greeting::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--terra);
+}
+
+/* Scroll reveal */
+.motion-ready .atelier-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity 1s cubic-bezier(.2,.65,.3,1),
+    transform 1s cubic-bezier(.2,.65,.3,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-ready .atelier-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-ready .atelier-reveal.reveal-image {
+  transform: translateY(25px) scale(.97);
+  clip-path: inset(5% 3% 5% 3%);
+}
+
+.motion-ready .atelier-reveal.reveal-image.is-visible {
+  transform: translateY(0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+/* Parallax image treatment */
+.atelier-parallax {
+  will-change: transform;
+  transform-origin: center;
+}
+
+.hero-image.atelier-parallax {
+  scale: 1.08;
+}
+
+.image-frame img,
+.menu-card img,
+.space-photos img {
+  transition:
+    transform 1s cubic-bezier(.2,.65,.3,1),
+    filter .8s ease;
+}
+
+.image-frame,
+.menu-card,
+.space-photos {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .image-frame:hover img,
+  .menu-card:hover img,
+  .space-photos img:hover {
+    transform: scale(1.045);
+    filter: saturate(1.06);
+  }
+
+  .menu-card img {
+    transform: scale(1);
+  }
+}
+
+/* Editorial image caption hover */
+.menu-card {
+  position: relative;
+}
+
+.menu-card::after {
+  content: "A LITTLE MORE TO DISCOVER";
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 9px 12px;
+  background: rgba(237,230,216,.92);
+  color: var(--espresso);
+  font-size: 7px;
+  letter-spacing: .16em;
+  opacity: 0;
+  transform: translateY(7px);
+  transition: .4s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-card:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Magnetic buttons */
+.magnetic-button {
+  position: relative;
+  transition:
+    transform .25s cubic-bezier(.2,.8,.2,1),
+    background .25s ease,
+    color .25s ease;
+  will-change: transform;
+}
+
+/* Time and motion details */
+.hero-content {
+  will-change: transform;
+}
+
+::selection {
+  background: var(--terra);
+  color: var(--oat);
+}
+
+/* Touch screens: keep normal cursor and remove magnetic movement */
+@media (hover: none), (pointer: coarse) {
+  .atelier-cursor-dot,
+  .atelier-cursor-ring,
+  .atelier-coffee-ring {
+    display: none !important;
+  }
+
+  .magnetic-button {
+    transform: none !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .atelier-reveal,
+  .motion-ready .atelier-reveal.is-visible,
+  .image-frame img,
+  .menu-card img,
+  .space-photos img,
+  .magnetic-button {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .atelier-cursor-dot,
+  .atelier-cursor-ring,
+  .atelier-coffee-ring {
+    display: none !important;
+  }
+}
 @media(max-width:800px){.wordmark img{height:46px}.nav a{padding:6px 0}}
 @media(max-width:520px){.wordmark img{height:40px}h1{font-size:clamp(52px,17vw,70px)}.intro h2,.section-heading h2,.space-copy h2,.visit-grid h2{font-size:clamp(48px,15vw,65px)}.space-photos{margin:0;padding:0 0 50px 24px}.button{justify-content:center}}
