@@ -175,7 +175,7 @@ button {
     0 0 0 2px #24211f,
     0 18px 35px #342b2430;
   transform-origin: bottom center;
-  transform: rotateX(0deg);
+  transform: rotateX(-90deg);
   transition: transform 1.1s cubic-bezier(.2,.8,.2,1);
 }
 
