@@ -44,19 +44,6 @@ const projects = {
       "Creative Direction"
     ]
   },
-
-  atelier: {
-    name: "ATELIER CAFÉ",
-    category: "04 — HOSPITALITY",
-    description:
-      "A fictional café concept bringing together considered hospitality branding, an inviting digital presence and an editorial visual identity.",
-    services: [
-      "Brand Identity",
-      "Website Design",
-      "Menu Design",
-      "Social Media"
-    ]
-  }
 };
 
 const directoryHTML = `
@@ -74,7 +61,6 @@ const directoryHTML = `
       <button data-project="maren">01 — MAREN ↗</button>
       <button data-project="forma">02 — FORMA OBJECTS ↗</button>
       <button data-project="sunday">03 — SUNDAY RITUAL ↗</button>
-      <button data-project="atelier">04 — ATELIER CAFÉ ↗</button>
     </div>
   </div>
 `;
