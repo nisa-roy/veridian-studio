@@ -516,5 +516,14 @@ img{max-width:100%}
     display: none !important;
   }
 }
+
+/* Parallax positioning */
+.atelier-parallax {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.04);
+}
+
+.hero-image.atelier-parallax {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.08);
+}
 @media(max-width:800px){.wordmark img{height:46px}.nav a{padding:6px 0}}
 @media(max-width:520px){.wordmark img{height:40px}h1{font-size:clamp(52px,17vw,70px)}.intro h2,.section-heading h2,.space-copy h2,.visit-grid h2{font-size:clamp(48px,15vw,65px)}.space-photos{margin:0;padding:0 0 50px 24px}.button{justify-content:center}}
