@@ -84,7 +84,6 @@ function openLaptop() {
   laptop.classList.add("is-open");
   powerButton.textContent = "CLOSE THE STUDIO ↗";
 }
-
 function closeLaptop() {
   isOpen = false;
   laptop.classList.remove("is-open");
