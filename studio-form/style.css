@@ -635,7 +635,7 @@ footer {
     flex-wrap: wrap;
     font-size: 7px;
   }
-  
+}
 /* EDITORIAL PROJECT DIRECTORY */
 
 .screen-main {
@@ -1139,4 +1139,13 @@ footer {
   color: #702c39;
   transform: translateY(-2px);
 }
+/* MAREN entrance */
+.maren-world { clip-path: circle(0% at var(--x, 50%) var(--y, 50%)) !important; }
+.maren-world.is-entering { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)) !important; }
+.portal {
+  position: fixed; z-index: 999; pointer-events: none;
+  width: 150vmax; height: 150vmax; margin: -75vmax; border-radius: 50%;
+  background: repeating-conic-gradient(#702c39 0 18deg, #461923 36deg, #b47c68 44deg, #461923 60deg);
+  -webkit-mask: radial-gradient(#000, transparent 68%);
+  mask: radial-gradient(#000, transparent 68%);
 }
