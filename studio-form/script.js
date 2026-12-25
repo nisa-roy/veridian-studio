@@ -153,23 +153,65 @@ const enterButton = event.target.closest("[data-enter-maren]");
 const marenWorld = document.getElementById("marenWorld");
 const marenExit = document.getElementById("marenExit");
 
+let running = [];
+let entering = false;
+
 function openMaren() {
-  if (!marenWorld) return;
+  if (!marenWorld || entering) return;
+  entering = true;
 
-  marenWorld.classList.add("is-entering");
-  marenWorld.setAttribute("aria-hidden", "false");
-
+  const screen = document.querySelector(".laptop-screen");
+  const r = screen.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  marenWorld.style.setProperty("--x", x + "px");
+  marenWorld.style.setProperty("--y", y + "px");
   document.body.style.overflow = "hidden";
+
+  const reveal = () => {
+    marenWorld.classList.add("is-entering");
+    marenWorld.setAttribute("aria-hidden", "false");
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return reveal();
+
+  document.querySelector(".hero").style.overflow = "visible";
+  screen.style.zIndex = 50;
+  const scale = Math.max(innerWidth / r.width, innerHeight / r.height);
+  const zoom = screen.animate(
+    { translate: `${innerWidth / 2 - x}px ${innerHeight / 2 - y}px`, scale },
+    { duration: 1300, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" }
+  );
+
+  const portal = document.body.appendChild(document.createElement("div"));
+  portal.className = "portal";
+  portal.style.left = "50%";
+  portal.style.top = "50%";
+  portal.animate(
+    [{ opacity: 0, scale: 0.1, rotate: "0deg" },
+     { opacity: 0.85, scale: 1, rotate: "160deg", offset: 0.65 },
+     { opacity: 0, scale: 1.3, rotate: "240deg" }],
+    { duration: 2200, delay: 500, fill: "both" }
+  ).onfinish = () => portal.remove();
+
+  running = [zoom];
+  setTimeout(() => {
+    marenWorld.style.setProperty("--x", "50%");
+    marenWorld.style.setProperty("--y", "50%");
+    reveal();
+  }, 1100);
 }
 
 function closeMaren() {
-  if (!marenWorld) return;
-
+  entering = false;
+  running.forEach(a => a.cancel());
+  document.querySelector(".hero").style.overflow = "";
+  document.querySelector(".laptop-screen").style.zIndex = "";
   marenWorld.classList.remove("is-entering");
   marenWorld.setAttribute("aria-hidden", "true");
-
   document.body.style.overflow = "";
 }
 
 marenExit.addEventListener("click", closeMaren);
-
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && entering) closeMaren();
+});
