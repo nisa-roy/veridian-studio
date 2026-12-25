@@ -1119,5 +1119,24 @@ footer {
     transition-duration: .01ms !important;
   }
 }
+  
+.maren-deep-dive {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 13px 20px;
+  background: #702c39;
+  color: #fffaf3;
+  border: 1px solid #702c39;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all .3s ease;
 }
 
+.maren-deep-dive:hover {
+  background: transparent;
+  color: #702c39;
+  transform: translateY(-2px);
+}
+}
