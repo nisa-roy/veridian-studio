@@ -176,7 +176,10 @@ function openMaren() {
 
   document.querySelector(".hero").style.overflow = "visible";
   screen.style.zIndex = 50;
+  screen.style.transformOrigin = "center";
+document.querySelector(".laptop-base").style.visibility = "hidden";
   const scale = Math.max(innerWidth / r.width, innerHeight / r.height);
+  const scale = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.15;
   const zoom = screen.animate(
     { translate: `${innerWidth / 2 - x}px ${innerHeight / 2 - y}px`, scale },
     { duration: 1300, easing: "cubic-bezier(.7,0,.3,1)", fill: "forwards" }
@@ -209,6 +212,8 @@ function closeMaren() {
   marenWorld.classList.remove("is-entering");
   marenWorld.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  document.querySelector(".laptop-screen").style.transformOrigin = "";
+document.querySelector(".laptop-base").style.visibility = "";
 }
 
 marenExit.addEventListener("click", closeMaren);
