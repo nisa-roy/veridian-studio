@@ -702,5 +702,422 @@ footer {
 .project-list button:first-child:hover {
   background: #4f1d28;
 }
+  
+/* ==================================
+   MAREN — CINEMATIC ENTRY EXPERIENCE
+================================== */
+
+.maren-world {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-x: hidden;
+  overflow-y: auto;
+  visibility: hidden;
+  pointer-events: none;
+  background: #461923;
+  color: #f4eadc;
+  clip-path: circle(0% at 68% 50%);
+  transition:
+    clip-path 1.35s cubic-bezier(.76, 0, .24, 1),
+    visibility 0s linear 1.35s;
+}
+
+.maren-world.is-entering {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: circle(150% at 68% 50%);
+  transition:
+    clip-path 1.35s cubic-bezier(.76, 0, .24, 1),
+    visibility 0s;
+}
+
+.maren-atmosphere {
+  position: fixed;
+  inset: -50%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      #9c4c55 65deg,
+      transparent 125deg,
+      #762b3a 190deg,
+      transparent 260deg,
+      #b47c68 310deg,
+      transparent 360deg
+    );
+  filter: blur(90px);
+  transition: opacity 1.2s ease;
+}
+
+.maren-world.is-entering .maren-atmosphere {
+  opacity: .13;
+  animation: marenVortex 18s linear infinite;
+}
+
+@keyframes marenVortex {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.08); }
+}
+
+.maren-header,
+.maren-home {
+  position: relative;
+  z-index: 1;
+}
+
+/* MAREN NAVIGATION */
+
+.maren-header {
+  min-height: 78px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #ffffff30;
+}
+
+.maren-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+}
+
+.maren-logo span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  vertical-align: top;
+}
+
+.maren-header-label,
+.maren-exit {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.maren-header-label {
+  color: #d8c2b5;
+}
+
+.maren-exit {
+  color: #f4eadc;
+  border: 1px solid #ffffff50;
+  background: transparent;
+  padding: 11px 15px;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+
+.maren-exit:hover {
+  background: #f4eadc;
+  color: #461923;
+}
+
+/* EDITION LABEL */
+
+.maren-home {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 7%;
+}
+
+.maren-edition {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 0;
+  border-bottom: 1px solid #ffffff30;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #d5bcb0;
+}
+
+/* COVER */
+
+.maren-cover {
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 7%;
+  padding: 65px 0 75px;
+  border-bottom: 1px solid #ffffff30;
+}
+
+.maren-cover-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.maren-kicker {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #d6ad9c;
+}
+
+.maren-cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 8vw, 112px);
+  line-height: .98;
+  font-weight: 400;
+  letter-spacing: -4px;
+  margin: 35px 0;
+}
+
+.maren-cover h1 em {
+  color: #d5a38f;
+  font-weight: 400;
+}
+
+.maren-intro {
+  max-width: 310px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: #dfcbc0;
+}
+
+.maren-cover-caption {
+  display: block;
+  margin-top: 55px;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  color: #d6ad9c;
+}
+
+/* EDITORIAL IMAGE PLACEHOLDER */
+
+.maren-cover-image {
+  min-height: 470px;
+  position: relative;
+  background:
+    linear-gradient(145deg, #ad7770, #49232b 55%, #211a1b);
+  overflow: hidden;
+}
+
+.maren-image-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at 60% 40%, #d5a38f40, transparent 48%),
+    linear-gradient(135deg, transparent, #1e101855);
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #f4e5d9;
+}
+
+.maren-cover-index {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin-top: -40px;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #d5bcb0;
+}
+
+/* DISCOVER */
+
+.maren-discover {
+  padding: 100px 0 110px;
+}
+
+.maren-section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.maren-section-heading > p {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #d5a38f;
+}
+
+.maren-section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 60px);
+  font-weight: 400;
+  margin: 20px 0 12px;
+}
+
+.maren-section-heading h2 em {
+  color: #d5a38f;
+}
+
+.maren-section-heading > span {
+  color: #d5bcb0;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* DESTINATIONS */
+
+.maren-destinations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.maren-destination {
+  min-width: 0;
+}
+
+.destination-number {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #d5bcb0;
+  margin-bottom: 13px;
+}
+
+.destination-art {
+  position: relative;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #ffffff30;
+  transition: transform .5s ease;
+}
+
+.wardrobe-art {
+  background:
+    linear-gradient(90deg, #271719, transparent 50%, #271719),
+    linear-gradient(135deg, #98675c, #40242a 55%, #211719);
+}
+
+.magazine-art {
+  background:
+    linear-gradient(135deg, #d4b7a0, #80504b 60%, #361d25);
+}
+
+.destination-art::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ffffff40;
+}
+
+.destination-art span {
+  position: relative;
+  z-index: 1;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 3vw, 38px);
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.wardrobe-art span {
+  color: #f4e5d9;
+}
+
+.magazine-art span {
+  color: #fff3e7;
+}
+
+.destination-description {
+  padding: 22px 0;
+  border-bottom: 1px solid #ffffff40;
+}
+
+.destination-description h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin-bottom: 9px;
+}
+
+.destination-description p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #dfcbc0;
+  margin-bottom: 15px;
+}
+
+.destination-description > span {
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  color: #d5a38f;
+}
+
+/* FOOTER */
+
+.maren-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 25px 0;
+  border-top: 1px solid #ffffff30;
+  color: #d5bcb0;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  .maren-world {
+    clip-path: circle(0% at 50% 45%);
+  }
+
+  .maren-world.is-entering {
+    clip-path: circle(150% at 50% 45%);
+  }
+
+  .maren-header {
+    padding: 0 5%;
+  }
+
+  .maren-header-label {
+    display: none;
+  }
+
+  .maren-home {
+    padding: 0 6%;
+  }
+
+  .maren-cover {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 50px 0;
+  }
+
+  .maren-cover-image {
+    min-height: 380px;
+  }
+
+  .maren-cover-index {
+    margin-top: -15px;
+  }
+
+  .maren-destinations {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .destination-art {
+    min-height: 280px;
+  }
+
+  .maren-footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maren-world,
+  .maren-world *,
+  .maren-atmosphere {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+}
 }
 
