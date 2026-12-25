@@ -96,6 +96,12 @@ function showProject(projectId) {
     .map(service => `<span>${service}</span>`)
     .join("");
 
+  const enterButton = projectId === "maren"
+    ? `<button class="maren-deep-dive" data-enter-maren>
+         TAKE A DEEP DIVE ↗
+       </button>`
+    : "";
+
   screenContent.innerHTML = `
     <div class="screen-bar">
       <span>STUDIO FORM</span>
@@ -120,15 +126,19 @@ function showProject(projectId) {
         ${servicesHTML}
       </div>
 
+      ${enterButton}
+
     </div>
   `;
 }
-
 // Handle project selections and the back button.
 screenContent.addEventListener("click", event => {
-  const projectButton = event.target.closest("[data-project]");
-  const backButton = event.target.closest("[data-back]");
-
+const projectButton = event.target.closest("[data-project]");
+const backButton = event.target.closest("[data-back]");
+const enterButton = event.target.closest("[data-enter-maren]");
+  if (enterButton) {
+  openMaren();
+}
   if (projectButton) {
     showProject(projectButton.dataset.project);
   }
@@ -137,3 +147,29 @@ screenContent.addEventListener("click", event => {
     screenContent.innerHTML = directoryHTML;
   }
 });
+
+/* MAREN TRANSITION */
+
+const marenWorld = document.getElementById("marenWorld");
+const marenExit = document.getElementById("marenExit");
+
+function openMaren() {
+  if (!marenWorld) return;
+
+  marenWorld.classList.add("is-entering");
+  marenWorld.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+}
+
+function closeMaren() {
+  if (!marenWorld) return;
+
+  marenWorld.classList.remove("is-entering");
+  marenWorld.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+}
+
+marenExit.addEventListener("click", closeMaren);
+
