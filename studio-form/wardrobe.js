@@ -79,3 +79,29 @@ section.querySelectorAll(".wd-item").forEach(el =>
     note.textContent = `${name}. ${text}`;
   }));
 })();
+
+// Stage 1: the dressing room
+(() => {
+const room = document.querySelector(".wd");
+if (!room) return;
+document.head.insertAdjacentHTML("beforeend", `<style>
+.wd{position:relative;isolation:isolate;margin:0 -7%;padding:60px 7% 40px;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 35%,transparent 20%,#12060acc 90%),repeating-linear-gradient(90deg,#3d141e 0 34px,#461923 34px 36px,#35101a 36px 70px)}
+.wd::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:27%;border-top:6px solid #b8945f;
+ background:repeating-linear-gradient(90deg,#2a150f 0 70px,#170a07 70px 72px,#35190f 72px 140px)}
+.wd-box{position:relative;filter:drop-shadow(0 25px 25px #0009)}
+.wd-box::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:-28px;height:70px;border-radius:50%;border:5px double #d9bd8b;background:#702c39}
+.wd-body{background:radial-gradient(ellipse at 50% 0,#f2c58a55,transparent 60%),repeating-linear-gradient(90deg,#3a1b14 0 18px,#2b120d 18px 21px,#41201a 21px 40px);transition:box-shadow 1.2s}
+.wd.open .wd-body{box-shadow:0 0 0 2px #b8945f,0 0 80px #e7b87a66}
+.wd-door{background:linear-gradient(105deg,#f6ead9,#e3ceb2 55%,#f1e2cd);box-shadow:inset 0 0 18px #9b774955}
+.wd-rail{height:8px;border-radius:8px;background:linear-gradient(#f5dfae,#8d6b37)}
+.wd.open .wd-item:not(:hover):not(:focus-visible){animation:sway 2.4s ease-out 1}
+@keyframes sway{0%{rotate:6deg}30%{rotate:-4deg}60%{rotate:2deg}100%{rotate:0deg}}
+.wd-lamp{position:absolute;top:30%;width:34px;height:46px;border-radius:50% 50% 8px 8px;background:#f6d9a6;box-shadow:0 0 45px 18px #f2b96b66;animation:flicker 3s ease-in-out infinite alternate}
+.wd-lamp::after{content:"";position:absolute;top:46px;left:15px;width:4px;height:40px;background:#b8945f}
+@keyframes flicker{to{box-shadow:0 0 60px 26px #f2b96b55}}
+@media(max-width:850px){.wd-lamp{display:none}}
+@media(prefers-reduced-motion:reduce){.wd-lamp,.wd.open .wd-item{animation:none!important}}
+</style>`);
+room.insertAdjacentHTML("beforeend", '<i class="wd-lamp" style="left:12%" aria-hidden="true"></i><i class="wd-lamp" style="right:12%" aria-hidden="true"></i>');
+})();
