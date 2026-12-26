@@ -1,107 +1,99 @@
 (() => {
 const home = document.querySelector(".maren-home");
 if (!home) return;
+const G="#b8945f", C="#f3e7d4";
+const P=(d,f,s="none",w=1,x="")=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" ${x}/>`;
+const hanger=P("M0 14V6q0-7 6-5M-22 26L0 14l22 12","none",G,2);
+// a garment = shape, soft folds, then details
+const garment=(x,d,col,extra="",y=40)=>`<g transform="translate(${x} ${y})">${hanger}${P(d,col,"#0003")}${P(d,"url(#fold)")}${extra}</g>`;
+const knit=(x,c)=>garment(x,"M-20 26Q0 36 20 26L30 40 34 196 23 198 19 80 21 200H-21L-19 80-23 198-34 196-30 40Z",c,
+  [-12,-4,4,12].map(i=>P(`M${i} 44q5 12 0 24t0 24 0 24 0 24 0 24 0 24`,"none","#fff8",2)).join("")+P("M-21 190H21M-21 195H21","none","#0002",2));
+const dress=(x,c,h=270)=>garment(x,`M-14 24l5 34q9 6 18 0l5-34 3 40-6 30L34 ${h}q-9 9-17 0-8 9-17 0-9 9-17 0-8 9-17 0L-11 94l-6-30Z`,c,
+  `<path d="M-14 24l5 34q9 6 18 0l5-34 3 40-6 30L34 ${h}H-34L-11 94l-6-30Z" fill="url(#lace)"/>`+P("M-11 94H11","none","#fff",3));
+const blouse=(x,c)=>garment(x,"M-10 24L0 34 10 24 26 34 36 168 24 172 19 76 24 204Q0 214-24 204L-19 76-24 172-36 168-26 34Z",c,
+  P("M-10 24L-2 46 0 34 2 46 10 24M0 46V200","none","#fff",2)+[70,100,130,160].map(y=>`<circle cy="${y}" r="2" fill="${G}"/>`).join(""));
+const bow=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P("M0 0C-12-22-40-18-34 0S-10 10 0 0C12-22 40-18 34 0S10 10 0 0M-3 3L-20 78-8 70 0 82 2 4M3 3L18 72 8 68 4 78-1 4",c,"#0003")}<circle r="6" fill="${c}" stroke="#0004"/></g>`;
+const shoe=c=>P("M0 0C-13 2-15 24-9 36Q-7 50 1 50T11 36C17 22 13 2 0 0Z",c,"#0004")+'<ellipse cx="1" cy="33" rx="6" ry="12" fill="#4a2a22"/>'+P("M-7 30Q1 22 10 30","none",c,4)+'<circle cx="8" cy="29" r="2" fill="#e9cf98"/>';
+const pair=(x,y,c)=>`<g transform="translate(${x} ${y})">${shoe(c)}<g transform="translate(29 0)">${shoe(c)}</g></g>`;
+const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="#0003"/><rect x="${x-2}" y="${y}" width="${w+4}" height="7" rx="2" fill="${c}" stroke="#0003"/>`;
+const hot=(i,label,art)=>`<g class="wd-item" data-i="${i}" tabindex="-1" role="button" aria-label="${label}">${art}</g>`;
 
-const css = `
-.wd{padding:50px 0 70px;text-align:center}
-.wd h2{font:400 clamp(34px,5vw,58px) 'Playfair Display',serif;margin-bottom:25px}
-.wd-box{width:min(540px,100%);margin:auto}
-.wd-crest{display:block;width:100%;margin-bottom:-2px}
-.wd-body{position:relative;aspect-ratio:5/6;border:10px solid #e8d5bd;box-shadow:0 0 0 2px #b8945f,0 30px 50px #0007;background:linear-gradient(90deg,#1c0b10,#3a1720 50%,#1c0b10);perspective:1600px}
-.wd-rail{position:absolute;left:3%;right:3%;top:9%;height:5px;background:#b8945f}
-.wd-item{position:absolute;background:none;border:0;cursor:pointer;color:#f4eadc;transition:transform .3s;transform-origin:top center;visibility:hidden}
-.wd.open .wd-item{visibility:visible}
-.wd-item:hover,.wd-item:focus-visible{transform:rotate(3deg) scale(1.05)}
-.wd-item svg{display:block;width:100%;height:100%;stroke:#d9bd8b;stroke-width:1.5}
-.wd-shelf{position:absolute;left:0;right:0;bottom:17%;height:8px;background:#b8945f}
-.wd-door{position:absolute;top:0;bottom:0;width:25%;padding:3%;background:#efe0cc;border:1px solid #b8945f;transition:transform 1.4s cubic-bezier(.6,0,.2,1);z-index:2}
-.wd-door i{display:flex;align-items:center;justify-content:center;height:100%;border:4px double #702c39;border-radius:50% 50% 8px 8px/9% 9% 8px 8px;color:#702c39;font:normal 30px serif}
-.wd-door b{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#b8945f;box-shadow:0 0 0 3px #702c39}
-.wd-door:nth-of-type(1){left:0;transform-origin:left}
-.wd-door:nth-of-type(2){left:25%;transform-origin:left}
-.wd-door:nth-of-type(3){left:50%;transform-origin:right}
-.wd-door:nth-of-type(4){left:75%;transform-origin:right}
-.wd-door:nth-of-type(odd) b{right:7%}.wd-door:nth-of-type(even) b{left:7%}
-.wd.open .wd-door:nth-of-type(-n+2){transform:rotateY(-102deg)}
-.wd.open .wd-door:nth-of-type(n+3){transform:rotateY(102deg)}
-.wd-legs{display:flex;justify-content:space-between;padding:0 3%}
-.wd-legs span{width:24px;height:42px;background:#e8d5bd;border-radius:0 0 90% 20%}
-.wd-legs span+span{border-radius:0 0 20% 90%}
-.wd-btn{margin-top:25px;padding:14px 24px;background:#f4eadc;color:#461923;border:1px solid #b8945f;letter-spacing:2px;font-size:10px;cursor:pointer}
-.wd-note{min-height:60px;margin:20px auto 0;max-width:420px;font:italic 19px/1.5 'Playfair Display',serif;color:#e7c9b8}
-@media(prefers-reduced-motion:reduce){.wd-door,.wd-item{transition:none}}`;
-document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+const notes=[
+ ["The rose knit","Borrowed once, never returned."],
+ ["The lace dress","Sewn inside the hem: ‘Wear me somewhere with candles.’"],
+ ["The silk blouse","Tucked in by day, loose by night."],
+ ["The ribbon","Tied to remember a very good Sunday."],
+ ["The red Mary Janes","Something small is tucked beneath the left heel…"],
+ ["The winter knits","Folded with lavender since last July."],
+ ["The keepsake box","A pearl, a key and a note that says ‘not yet’."]];
 
-// name, styling note, left, top, width, height (%), colour, shape (100x200)
-const hanger = "M50 0v12M25 28L50 12l25 16";
-const items = [
-  ["The silk dress","For long dinners. Wear with gold hoops and a low heel.",4,9,22,58,"#9c4c55","M32 28h36l-8 50 32 112H8L40 78z"],
-  ["The wool coat","Check the pocket: a ticket from one Sunday in Paris.",28,9,22,62,"#b47c68","M30 28h40l18 30-6 90H70v42H30v-42H18l-6-90z"],
-  ["The blouse","Tucked in by day, loose by night.",52,9,20,36,"#e8d5bd","M32 28h36l26 40-14 14-12-14v72H32V68L20 82 6 68z"],
-  ["The perfect jeans","Worn with everything, remembered forever.",74,9,21,58,"#51607a","M28 28h44l12 160H60L50 80 40 188H16z"],
-  ["The evening bag","Room for a lipstick, a key and a little secret.",14,68,20,15,"#d9bd8b","M10 80h80v100H10zM30 80C30 20 70 20 70 80"],
-  ["The slingbacks","The pair that makes any outfit look intended.",62,72,26,11,"#702c39","M5 90c40 0 60 50 90 60v25H60L30 135v45H20L5 90z"]
-];
+const inside=`<svg viewBox="0 0 400 560" class="wd-in">
+<defs><linearGradient id="fold" x2="16" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop stop-color="#000" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<pattern id="lace" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="2.6" fill="none" stroke="#fff" stroke-width=".8"/><circle cx="0" cy="0" r="1" fill="#fff"/></pattern>
+<radialGradient id="glow" cx=".5" cy="0" r="1"><stop stop-color="#fff6df"/><stop offset="1" stop-color="#cdb598"/></radialGradient></defs>
+<rect width="400" height="560" fill="url(#glow)"/>
+<rect y="36" width="400" height="7" rx="3" fill="${G}"/>
+${hot(0,"Rose knit",knit(48,"#d9929a"))}${knit(76,"#e8b4b4")}${knit(106,"#a9c3a8")}${knit(134,"#f1e4cc")}
+${dress(166,"#f4e3cf")}${hot(1,"Lace dress",dress(200,"#fbf0df",305))}${dress(234,"#efd3c4",280)}
+${blouse(268,"#fdf4e8")}${hot(2,"Silk blouse",blouse(298,"#f3cfc4"))}${blouse(326,"#f8e3d6")}${blouse(354,"#e9c3bb")}
+${hot(3,"Ribbon",bow(200,42,"#c9828c",1.1))}${bow(290,44,"#7d1f30",.55)}
+<g fill="${C}" stroke="${G}" stroke-width="2"><rect y="405" width="400" height="12"/><rect y="490" width="400" height="12"/><rect x="196" y="417" width="8" height="73"/></g>
+${hot(4,"Red Mary Janes",pair(35,355,"#9b1c2e"))}${pair(112,355,"#e8aeb0")}
+${hot(6,"Keepsake box",box(188,368,50,36,"#b47c68")+`<circle cx="213" cy="387" r="4" fill="#e9cf98"/>`)}
+${hot(5,"Winter knits",["#e3a7ad","#f6ead6","#f3dcd0"].map((c,i)=>box(270,388-i*17,100,16,c)).join(""))}
+${pair(35,438,"#7d1f30")}${pair(125,438,"#e8aeb0")}${pair(230,438,"#f0c4c0")}${pair(320,438,"#d99aa0")}
+${box(40,520,80,38,"#d6b08c")}${box(160,512,90,46,"#e8cdb8")}${box(285,526,75,32,"#b98a86")}
+</svg>`;
 
-const roses = [[250,38,17],[220,48,12],[280,48,12],[70,88,11],[430,88,11]]
-  .map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#9c4c55"/><circle cx="${x}" cy="${y}" r="${r/2}" fill="none" stroke="#e7c9b8" stroke-width="2"/>`).join("");
+const scroll=P("M0 0c22-4 34 8 26 18-7 8-18 0-10-6M0 0c4 24-2 40 14 50 12 6 20-6 10-10M4 18c12 2 14 14 8 22","none",G,2.5);
+const face=`<svg viewBox="0 0 200 560" preserveAspectRatio="none">
+<rect x="16" y="18" width="168" height="390" rx="8" fill="none" stroke="${G}" stroke-width="3"/><rect x="28" y="30" width="144" height="366" rx="30" fill="#fff5" stroke="#cdb08a"/>
+<rect x="16" y="428" width="168" height="114" rx="8" fill="none" stroke="${G}" stroke-width="3"/>
+${[[34,36,1,1],[166,36,-1,1],[34,390,1,-1],[166,390,-1,-1],[34,446,1,1],[166,446,-1,1]].map(([x,y,a,b])=>`<g transform="translate(${x} ${y}) scale(${a} ${b})">${scroll}</g>`).join("")}</svg><b></b>`;
+const door=side=>`<div class="wd-door ${side}"><div class="wd-face">${face}</div><div class="wd-back"><svg viewBox="0 0 200 560"><rect x="18" y="18" width="164" height="524" rx="10" fill="none" stroke="${G}" stroke-width="3"/>${P("M100 80v18M55 130l45-32 45 32Z","none",G,4)}${bow(100,135,side=="l"?"#d9a0a6":"#8c2436",1.5)}</svg></div></div>`;
 
-const section = document.createElement("section");
-section.className = "wd";
-section.innerHTML = `
-  <h2>Step into <em>the wardrobe.</em></h2>
-  <div class="wd-box">
-    <svg class="wd-crest" viewBox="0 0 500 120" aria-hidden="true">
-      <path d="M0 120V95C60 70 90 110 140 80S200 40 250 40s60 10 110 40 80-10 140 15v25z" fill="#e8d5bd" stroke="#b8945f" stroke-width="3"/>${roses}
-    </svg>
-    <div class="wd-body">
-      <div class="wd-rail"></div><div class="wd-shelf"></div>
-      ${items.map((d,i) => `<button class="wd-item" data-i="${i}" aria-label="${d[0]}" style="left:${d[2]}%;top:${d[3]}%;width:${d[4]}%;height:${d[5]}%"><svg viewBox="0 0 100 200" preserveAspectRatio="${i > 3 ? "xMidYMax meet" : "none"}">${i > 3 ? "" : `<path d="${hanger}" fill="none"/>`}<path d="${d[7]}" fill="${d[6]}"/></svg></button>`).join("")}
-      ${'<div class="wd-door"><i>❦</i><b></b></div>'.repeat(4)}
-    </div>
-    <div class="wd-legs"><span></span><span></span></div>
-  </div>
-  <button class="wd-btn" aria-expanded="false">OPEN YOUR WARDROBE ↗</button>
-  <p class="wd-note" aria-live="polite"></p>`;
-home.prepend(section);
+const crest=`<svg viewBox="0 0 400 100" class="wd-crest">${P("M0 100V72C40 62 60 80 100 60S160 14 200 14s60 26 100 46 60 2 100 12v28Z",C,G,3)}${P("M14 88C60 78 80 92 118 72s50-36 82-36 44 16 82 36 58 6 104 16","none",G,3)}
+<g fill="#d5b070" stroke="#8d6b37">${[-60,-30,0,30,60].map(a=>`<ellipse cx="200" cy="18" rx="8" ry="18" transform="rotate(${a} 200 36)"/>`).join("")}<circle cx="200" cy="36" r="9"/></g></svg>`;
+const base=`<svg viewBox="0 0 400 80" class="wd-base">${P("M0 0H400V18C390 22 388 30 394 44S392 70 376 76C384 62 372 56 366 42S340 26 310 34 250 28 228 42Q200 62 172 42C150 28 120 42 90 34S40 28 34 42 16 62 24 76C8 70 0 58 6 44S10 22 0 18Z",C,G,3)}${P("M150 24q25-12 50 8 25-20 50-8-25 2-50 24-25-22-50-24","#d5b070")}</svg>`;
 
-const btn = section.querySelector(".wd-btn");
-const note = section.querySelector(".wd-note");
-btn.addEventListener("click", () => {
-  const open = section.classList.toggle("open");
-  btn.setAttribute("aria-expanded", open);
-  btn.textContent = open ? "CLOSE THE DOORS" : "OPEN YOUR WARDROBE ↗";
-  note.textContent = open ? "Choose a piece to discover its story." : "";
-});
-section.querySelectorAll(".wd-item").forEach(el =>
-  el.addEventListener("click", () => {
-    const [name, text] = items[el.dataset.i];
-    note.textContent = `${name}. ${text}`;
-  }));
-})();
-
-// Stage 1: the dressing room
-(() => {
-const room = document.querySelector(".wd");
-if (!room) return;
-document.head.insertAdjacentHTML("beforeend", `<style>
-.wd{position:relative;isolation:isolate;margin:0 -7%;padding:60px 7% 40px;overflow:hidden;
- background:radial-gradient(ellipse at 50% 35%,transparent 20%,#12060acc 90%),repeating-linear-gradient(90deg,#3d141e 0 34px,#461923 34px 36px,#35101a 36px 70px)}
-.wd::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:27%;border-top:6px solid #b8945f;
- background:repeating-linear-gradient(90deg,#2a150f 0 70px,#170a07 70px 72px,#35190f 72px 140px)}
-.wd-box{position:relative;filter:drop-shadow(0 25px 25px #0009)}
-.wd-box::after{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;bottom:-28px;height:70px;border-radius:50%;border:5px double #d9bd8b;background:#702c39}
-.wd-body{background:radial-gradient(ellipse at 50% 0,#f2c58a55,transparent 60%),repeating-linear-gradient(90deg,#3a1b14 0 18px,#2b120d 18px 21px,#41201a 21px 40px);transition:box-shadow 1.2s}
-.wd.open .wd-body{box-shadow:0 0 0 2px #b8945f,0 0 80px #e7b87a66}
-.wd-door{background:linear-gradient(105deg,#f6ead9,#e3ceb2 55%,#f1e2cd);box-shadow:inset 0 0 18px #9b774955}
-.wd-rail{height:8px;border-radius:8px;background:linear-gradient(#f5dfae,#8d6b37)}
-.wd.open .wd-item:not(:hover):not(:focus-visible){animation:sway 2.4s ease-out 1}
-@keyframes sway{0%{rotate:6deg}30%{rotate:-4deg}60%{rotate:2deg}100%{rotate:0deg}}
-.wd-lamp{position:absolute;top:30%;width:34px;height:46px;border-radius:50% 50% 8px 8px;background:#f6d9a6;box-shadow:0 0 45px 18px #f2b96b66;animation:flicker 3s ease-in-out infinite alternate}
-.wd-lamp::after{content:"";position:absolute;top:46px;left:15px;width:4px;height:40px;background:#b8945f}
-@keyframes flicker{to{box-shadow:0 0 60px 26px #f2b96b55}}
-@media(max-width:850px){.wd-lamp{display:none}}
-@media(prefers-reduced-motion:reduce){.wd-lamp,.wd.open .wd-item{animation:none!important}}
+document.head.insertAdjacentHTML("beforeend",`<style>
+.wd{margin:0 -7%;padding:50px 7% 60px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#7a3342,#33101a 75%)}
+.wd h2{font:400 clamp(32px,5vw,54px) 'Playfair Display',serif;margin-bottom:30px}
+.wd-box{width:min(440px,62%,58vh);min-width:220px;margin:auto;filter:drop-shadow(0 24px 22px #0008)}
+.wd-crest,.wd-base{display:block;width:100%}
+.wd-body{position:relative;aspect-ratio:5/7;border:solid ${C};border-width:6px 12px;outline:2px solid ${G};perspective:1500px}
+.wd-in{display:block;width:100%;height:100%;box-shadow:inset 0 0 30px #0006}
+.wd-door{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.wd-door.l{left:0;transform-origin:left}.wd-door.r{right:0;transform-origin:right}
+.wd-face,.wd-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(100deg,#fbf3e6,#e6d2b6 60%,#f4e7d3);border:1px solid ${G}}
+.wd-back{transform:rotateY(180deg)}
+.wd-door svg{width:100%;height:100%}
+.wd-face b{position:absolute;top:44%;width:7px;height:52px;border-radius:5px;background:linear-gradient(#f5dfae,#8d6b37);box-shadow:0 2px 5px #0006}
+.l .wd-face b{right:8px}.r .wd-face b{left:8px}
+.wd.open .wd-door.l{transform:rotateY(-118deg)}.wd.open .wd-door.r{transform:rotateY(118deg)}
+.wd-item{cursor:pointer;transition:filter .25s,transform .25s;outline:none}
+.wd-item:hover,.wd-item:focus-visible{filter:brightness(1.1) drop-shadow(0 0 7px #b8742f)}
+.wd-btn{margin-top:28px;padding:15px 26px;background:${C};color:#461923;border:1px solid ${G};letter-spacing:2px;font-size:11px;cursor:pointer}
+.wd-note{min-height:64px;margin:18px auto 0;max-width:430px;font:italic 19px/1.5 'Playfair Display',serif;color:#f0d8c8}
+@media(prefers-reduced-motion:reduce){.wd-door{transition:none}}
 </style>`);
-room.insertAdjacentHTML("beforeend", '<i class="wd-lamp" style="left:12%" aria-hidden="true"></i><i class="wd-lamp" style="right:12%" aria-hidden="true"></i>');
+const s=document.createElement("section");
+s.className="wd";
+s.innerHTML=`<h2>Step into <em>the wardrobe.</em></h2><div class="wd-box">${crest}<div class="wd-body">${inside}${door("l")}${door("r")}</div>${base}</div>
+<button class="wd-btn" aria-expanded="false">OPEN YOUR WARDROBE ↗</button><p class="wd-note" aria-live="polite"></p>`;
+home.prepend(s);
+
+const btn=s.querySelector(".wd-btn"), note=s.querySelector(".wd-note"), items=s.querySelectorAll(".wd-item");
+btn.addEventListener("click",()=>{
+  const open=s.classList.toggle("open");
+  btn.setAttribute("aria-expanded",open);
+  btn.textContent=open?"CLOSE THE DOORS":"OPEN YOUR WARDROBE ↗";
+  note.textContent=open?"Choose a piece to discover its story.":"";
+  items.forEach(el=>el.setAttribute("tabindex",open?0:-1));
+});
+items.forEach(el=>{
+  const show=()=>{ if(s.classList.contains("open")){const [n,t]=notes[el.dataset.i]; note.textContent=`${n}. ${t}`;} };
+  el.addEventListener("click",show);
+  el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();show();} });
+});
 })();
